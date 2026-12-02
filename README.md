@@ -1,6 +1,6 @@
 # Limits of cycle counting for the density of forward sampling schemes
 
-Code, certificates and Lean proofs for the paper
+Code, certificates and Lean proofs for the manuscript
 
 > Mayank Kejriwal. *How far can cycle counting go? Sharp limits on lower bounds for the density of
 > forward sampling schemes.* (manuscript)
@@ -19,7 +19,7 @@ more than an explicit lower-order factor.
 | `scripts/` | Python code for every table and figure. `reproduce.py` runs all of it. |
 | `certificates/` | Cycle packings certified in exact arithmetic, and one explicit universal hitting set. |
 | `results/` | Log of the last full run of `reproduce.py` and of the Lean build. |
-| `paper/` | LaTeX sources of the paper and supplement, and the data files behind the figures. |
+| `figure_data/` | The data files behind the figures. |
 | `exploratory/` | Experiments that are mentioned but not relied on in the paper. Not maintained. |
 
 ## Reproducing the numbers
@@ -31,7 +31,7 @@ python3 scripts/reproduce.py --fetch-optima
 ```
 
 This takes about 7 minutes on a laptop (Apple M3 Pro) and writes `results/reproduce_<date>.txt` and the figure
-data in `paper/data/`. Options:
+data in `figure_data/`. Options:
 
 - `--fetch-optima` downloads the optimal densities published by Kille et al. from
   <https://github.com/treangenlab/sampling-scheme-analysis>, which are needed for Fig. 2. They are
@@ -89,5 +89,4 @@ original authors' code. They reproduce the mod-minimizer densities reported by K
 
 ## Licence
 
-MIT, see `LICENSE`. The files `paper/oup-authoring-template.cls` and `paper/oup-abbrvnat.bst` are
-the Oxford University Press authoring template from CTAN and carry their own licence (LPPL).
+MIT, see `LICENSE`.

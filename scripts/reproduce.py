@@ -35,7 +35,7 @@ ap.add_argument("--long", action="store_true"); ap.add_argument("--lean", action
 ap.add_argument("--fetch-optima", action="store_true"); ap.add_argument("--optima-dir", default=os.path.join(ROOT, "results", "kille_optima"))
 ap.add_argument("--sim-length", type=int, default=2_000_000)
 args = ap.parse_args()
-RES = os.path.join(ROOT, "results"); DATA = os.path.join(ROOT, "paper", "data"); os.makedirs(RES, exist_ok=True); os.makedirs(DATA, exist_ok=True)
+RES = os.path.join(ROOT, "results"); DATA = os.path.join(ROOT, "figure_data"); os.makedirs(RES, exist_ok=True); os.makedirs(DATA, exist_ok=True)
 log = open(os.path.join(RES, f"reproduce_{datetime.date.today().isoformat()}.txt"), "w")
 def say(*a):
     line = " ".join(str(x) for x in a); print(line, flush=True); log.write(line + "\n"); log.flush()
