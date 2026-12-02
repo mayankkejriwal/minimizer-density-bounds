@@ -1,0 +1,523 @@
+⚠ [18250/18266] Built MinimizerDensity.Basic (29s)
+warning: MinimizerDensity/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MinimizerDensity/Basic.lean:29:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:2:0: * `  Sampling schem`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:2:43: * `ound on their density.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:4:0: * `  Background. Tools such as minimap2 do not index every k-mer (substring of
+  length k) of a genome. They slide a window of `w` consecutive k-mers along
+  the sequence and keep one k-mer per window. A *scheme* is the rule that
+  says which one. Fewer kept k-mers means a smaller index, so one wants the
+  fraction kept, the *density*, to be as low as possible. Since every window
+  must contain a kept k-mer, the density is at least 1/w.
+
+  This file proves the stronger lower bound
+
+      density ≥ ⌈(w + k) / w⌉ / (w + k),
+  the simple form of the bound of Kille, Groot Koerkamp, McAdams, Liu and
+  Treangen (Bioinformatics, 2024). The definitions below (forward scheme, charged context, density as the fraction of charged contexts of length
+  w + k) were checked against that paper on 2026-11-27. The paper also proves
+  two sharper forms, not formalized here; see the accompanying paper.
+
+  Conventions. We write `k = m + 1`, so that `k ≥ 1` is built in.
+  * A window of `w` consecutive k-mers is a string of `w + k - 1 = w + m`
+    characters.
+  * Two consecutive windows together form a *context* of `w + m + 1 = w + k`
+    characters.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:4:0: * `  Backgro`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:6:14: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:4:12: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:25:15: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Basic.lean:87:0: automatically included section variable(s) unused in theorem `Minimizer.right_rot`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: MinimizerDensity/Basic.lean:87:6: `right_rot` does not use the following hypothesis in its type:
+  • [Fintype α] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: MinimizerDensity/Basic.lean:107:6: `card_le_mul_charged_rot` does not use the following hypothesis in its type:
+  • [Fintype α] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: MinimizerDensity/Basic.lean:126:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: MinimizerDensity/Basic.lean:247:0: 'Minimizer.charged_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18266] Ran MinimizerDensity.Basic:irArts
+warning: MinimizerDensity/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18266] Built MinimizerDensity.Walks (12s)
+warning: MinimizerDensity/Walks.lean:26:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:2:0: * `  A stronger low`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:2:52: * `schemes: closed walks.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:4:0: * `  `Minimizer.lean` proves the published bound by looking at the w + k
+  rotations of a context. The same argument works for ANY circular string, of any length p, read through a window of w + k characters:
+
+      at least ⌈p / w⌉ of its p contexts are charged.
+
+  (In graph terms: any closed walk of length p in the de Bruijn graph of
+  order w + k contains at least ⌈p / w⌉ charged contexts. The published
+  bounds use only the closed walks obtained by rotating a context.)
+
+  Consequently, for any family of circular strings whose contexts are all
+  different,
+      (number of charged contexts) ≥ Σ ⌈pᵢ / w⌉.
+
+  The last section applies this to the binary alphabet with w = 3, k = 2, where it gives 15, against 14 from the best published bound, and exhibits
+  a forward scheme with exactly 15 charged contexts. So the minimum density
+  of a forward scheme for (σ, w, k) = (2, 3, 2) is exactly 15/32.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:4:0: * `  `Minimi`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:20:57: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:4:12: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:22:63: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Walks.lean:57:0: automatically included section variable(s) unused in theorem `Minimizer.walk_charged`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: MinimizerDensity/Walks.lean:57:6: `walk_charged` does not use the following hypothesis in its type:
+  • [Fintype α] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: MinimizerDensity/Walks.lean:133:6: `walkN_charged` does not use the following hypothesis in its type:
+  • [Fintype α] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: MinimizerDensity/Walks.lean:419:0: 'Minimizer.walk_packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MinimizerDensity/Walks.lean:420:0: 'Minimizer.walk_packing_bound_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MinimizerDensity/Walks.lean:421:0: 'Minimizer.charged_lower_bound_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MinimizerDensity/Walks.lean:422:0: 'Example232.min_density_232' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18266] Built MinimizerDensity.Example322 (22s)
+warning: MinimizerDensity/Example322.lean:20:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:2:0: * `  Exact minimum `:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:2:53: * ` for small parameters.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:4:0: * `  THIS FILE IS GENERATED (scripts/genlean.py). The circular strings, their
+  weights and the optimal schemes were found by linear and integer
+  programming outside Lean. Lean checks everything from scratch, so nothing
+  here depends on trusting those programs.
+
+  Each section proves, for one (σ, w, k):
+  * `charged_ge`: every scheme has at least B charged contexts, by the
+    closed-walk packing bound of `MinimizerWalks.lean`;
+  * `min_density` (when present): a forward scheme with exactly B charged
+    contexts exists, so the minimum density is exactly B / σ^(w+k).
+
+  In each case the best published general lower bound (Kille et al., g′) is
+  strictly smaller than B.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:4:0: * `  THIS FI`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:5:9: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:4:41: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example322.lean:17:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: MinimizerDensity/Example322.lean:76:0: 'Example322.charged_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18256/18266] Built MinimizerDensity.Examples (143s)
+warning: MinimizerDensity/Examples.lean:20:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:2:0: * `  Exact minimum `:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:2:53: * ` for small parameters.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:4:0: * `  THIS FILE IS GENERATED (scripts/genlean.py). The circular strings, their
+  weights and the optimal schemes were found by linear and integer
+  programming outside Lean. Lean checks everything from scratch, so nothing
+  here depends on trusting those programs.
+
+  Each section proves, for one (σ, w, k):
+  * `charged_ge`: every scheme has at least B charged contexts, by the
+    closed-walk packing bound of `MinimizerWalks.lean`;
+  * `min_density` (when present): a forward scheme with exactly B charged
+    contexts exists, so the minimum density is exactly B / σ^(w+k).
+
+  In each case the best published general lower bound (Kille et al., g′) is
+  strictly smaller than B.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:4:0: * `  THIS FI`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:5:9: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:4:41: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:17:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Examples.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Examples.lean:118:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Examples.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Examples.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Examples.lean:219:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Examples.lean:222:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: MinimizerDensity/Examples.lean:240:0: 'Example242.min_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MinimizerDensity/Examples.lean:241:0: 'Example252.min_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MinimizerDensity/Examples.lean:242:0: 'Example243.min_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18258/18266] Built MinimizerDensity.Example262 (150s)
+warning: MinimizerDensity/Example262.lean:20:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:2:0: * `  Exact minimum `:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:2:53: * ` for small parameters.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:4:0: * `  THIS FILE IS GENERATED (scripts/genlean.py). The circular strings, their
+  weights and the optimal schemes were found by linear and integer
+  programming outside Lean. Lean checks everything from scratch, so nothing
+  here depends on trusting those programs.
+
+  Each section proves, for one (σ, w, k):
+  * `charged_ge`: every scheme has at least B charged contexts, by the
+    closed-walk packing bound of `MinimizerWalks.lean`;
+  * `min_density` (when present): a forward scheme with exactly B charged
+    contexts exists, so the minimum density is exactly B / σ^(w+k).
+
+  In each case the best published general lower bound (Kille et al., g′) is
+  strictly smaller than B.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:4:0: * `  THIS FI`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:5:9: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:4:41: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example262.lean:17:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: MinimizerDensity/Example262.lean:80:0: 'Example262.charged_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18260/18266] Built MinimizerDensity.Example422 (157s)
+warning: MinimizerDensity/Example422.lean:20:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:2:0: * `  Exact minimum `:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:2:53: * ` for small parameters.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:4:0: * `  THIS FILE IS GENERATED (scripts/genlean.py). The circular strings, their
+  weights and the optimal schemes were found by linear and integer
+  programming outside Lean. Lean checks everything from scratch, so nothing
+  here depends on trusting those programs.
+
+  Each section proves, for one (σ, w, k):
+  * `charged_ge`: every scheme has at least B charged contexts, by the
+    closed-walk packing bound of `MinimizerWalks.lean`;
+  * `min_density` (when present): a forward scheme with exactly B charged
+    contexts exists, so the minimum density is exactly B / σ^(w+k).
+
+  In each case the best published general lower bound (Kille et al., g′) is
+  strictly smaller than B.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:4:0: * `  THIS FI`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:5:9: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:4:41: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:17:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example422.lean:126:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Example422.lean:128:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 0 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+info: MinimizerDensity/Example422.lean:140:0: 'Example422.charged_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18262/18266] Built MinimizerDensity.Example235 (447s)
+warning: MinimizerDensity/Example235.lean:20:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open Finset`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:2:0: * `  Exact minimum `:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:2:53: * ` for small parameters.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:4:0: * `  THIS FILE IS GENERATED (scripts/genlean.py). The circular strings, their
+  weights and the optimal schemes were found by linear and integer
+  programming outside Lean. Lean checks everything from scratch, so nothing
+  here depends on trusting those programs.
+
+  Each section proves, for one (σ, w, k):
+  * `charged_ge`: every scheme has at least B charged contexts, by the
+    closed-walk packing bound of `MinimizerWalks.lean`;
+  * `min_density` (when present): a forward scheme with exactly B charged
+    contexts exists, so the minimum density is exactly B / σ^(w+k).
+
+  In each case the best published general lower bound (Kille et al., g′) is
+  strictly smaller than B.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:4:0: * `  THIS FI`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:4:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:5:9: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:4:41: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:17:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: MinimizerDensity/Example235.lean:146:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: MinimizerDensity/Example235.lean:148:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 0 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+info: MinimizerDensity/Example235.lean:160:0: 'Example235.charged_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18264/18266] Built MinimizerDensity (25s)
+Build completed successfully (18266 jobs).
+lake build  232.85s user 381.61s system 114% cpu 8:54.81 total

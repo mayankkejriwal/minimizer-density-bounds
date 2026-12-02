@@ -1,0 +1,402 @@
+% Supplementary material for the Bioinformatics draft.
+% Build: tectonic -X compile supplement.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{hyperref}
+
+\newcommand{\todo}[1]{{\color{red}[\textbf{TODO:} #1]}}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\cstar}{c^{*}}
+\newcommand{\Pack}{P_{\sigma}}
+\newcommand{\gs}{g_{\sigma}}
+\newcommand{\gps}{g'_{\sigma}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\newtheorem{sprop}{Proposition}
+\renewcommand{\thesprop}{S\arabic{sprop}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{\Alph{section}}
+
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true, breaklines=true,
+  mathescape=true}
+
+\title{Supplementary material for\\[2pt]
+``How far can cycle counting go? Sharp limits on lower bounds for the density of forward sampling
+schemes''}
+\author{Mayank Kejriwal}
+\date{}
+
+\begin{document}
+\maketitle
+
+Notation is that of the main text: $\ell = w+k$; a circular string $s$ of length $p$ has contexts
+$s_0,\dots,s_{p-1} \in \Sigma^{\ell}$; $M_\sigma(p)$ is the number of primitive circular strings of
+length $p$ up to rotation; $\gs$, $\gps$ and $\cstar$ are as in the Background section. Numbered
+statements without the prefix ``S'' refer to the main text.
+
+\section{Proofs omitted from the main text}
+
+\subsection{$\Pack(w,k)$ is the optimum of a finite linear program}
+
+Definition~3 allows arbitrary circular strings. Suppose a circular string $s$ of length $p$ has
+$s_i = s_j$ for some $i \ne j$. Then the closed walk $s_0,\dots,s_{p-1}$ splits at the repeated
+vertex into two closed walks, of lengths $p_1 + p_2 = p$, which are the walks of two circular
+strings $s'$ and $s''$. Moving the weight $y_s$ onto $s'$ and $s''$ leaves every load unchanged,
+and does not decrease the value because $\ceil{p/w} \le \ceil{p_1/w} + \ceil{p_2/w}$. Repeating
+this, every packing can be replaced by one of at least the same value supported on circular
+strings whose contexts are pairwise distinct, that is, on simple cycles of $B_\ell$ (including
+loops). There are finitely many of these, so the supremum in Definition~3 is the optimum of a
+linear program with one variable per simple cycle and one constraint per context, and it is
+attained. Its dual is
+\[
+  \min \sum_{W \in \Sigma^{\ell}} x_W \quad\text{subject to}\quad
+  \sum_{j \in \Z_{|s|}} x_{s_j} \ge \ceil{\frac{|s|}{w}} \ \text{ for every simple cycle } s,
+  \qquad x \ge 0 .
+\]
+A vector $x \ge 0$ that satisfies the constraint for every circular string, as the price $\pi$ in
+the proof of Theorem~6 does, is in particular feasible for this dual, which is all that proof
+uses.
+
+\subsection{Proof of Proposition~5}
+
+Fix $p \ge \ell$. Give weight $\sigma^{\ell-p}$ to one representative $u$ of every rotation class
+of primitive circular strings whose length $d$ divides $p$. Every string $t \in \Sigma^{p}$ can be
+written in exactly one way as $t = (u[j]\,u[j+1]\cdots u[j+d-1])^{p/d}$, with $u$ such a
+representative, indices modulo $d$, and an offset $j \in \Z_d$: $u$ is the rotation class of the
+primitive root of $t$, and $j$ records the rotation. Since $\ell \le p$, the prefix $t[0,\ell)$ is
+then the context $u_j$. So for a fixed context $W$, the pairs $(u,j)$ with $u_j = W$ correspond
+bijectively to the strings $t \in \Sigma^{p}$ with prefix $W$, of which there are $\sigma^{p-\ell}$.
+The load on $W$ is therefore $\sigma^{\ell-p}\cdot\sigma^{p-\ell} = 1$, and the value of the packing
+is
+\[
+  \sigma^{\ell-p} \sum_{d \mid p} M_\sigma(d) \ceil{\frac{d}{w}} \;=\; \sigma^{\ell}\,\gs(w,p-w).
+\]
+Taking $p = \ell$ and $p = \ell'$ gives $\Pack(w,k) \ge \sigma^{\ell}\max(\gs(w,k),\gs(w,k')) =
+\sigma^{\ell}\gps(w,k)$. \qed
+
+\medskip\noindent
+This also gives a direct proof that $\gs(w,k'')$ is a lower bound on the density of
+$(w,k)$-forward schemes for every $k'' \ge k$, without the monotonicity argument used by Kille et
+al.
+
+\subsection{The inequality $\cstar \le \gps(w,k)$ and the estimate in Corollary~7}
+
+For $d \mid p$ we have $\frac{p}{d}\ceil{d/w} \ge \ceil{p/w}$, so
+$\sum_{d \mid p} M_\sigma(d)\ceil{d/w} \ge \frac{1}{p}\ceil{p/w} \sum_{d \mid p} d\,M_\sigma(d)
+= \frac{1}{p}\ceil{p/w}\,\sigma^{p}$; hence $\gs(w,p-w) \ge \frac{1}{p}\ceil{p/w}$ and
+$\gps(w,k) \ge \cstar$. (This is the middle inequality of Theorem~1 of Kille et al.)
+
+For the estimate, write $d = \ell - j$ with $1 \le j \le \ell-1$. Since
+$\ceil{d/w} \le \ceil{\ell/w}$ and $\cstar \ge \frac{1}{\ell}\ceil{\ell/w}$,
+\[
+  \frac{1}{d\,\cstar}\ceil{\frac{d}{w}} - 1 \;\le\; \frac{\ell}{\ell-j} - 1 \;=\; \frac{j}{\ell-j},
+\]
+which gives $\varepsilon_\sigma(w,k) \le \sum_{j=1}^{\ell-1}\frac{j}{\ell-j}\sigma^{-j}$. For
+$j \le \ell/2$ we have $\frac{j}{\ell-j} \le \frac{2j}{\ell}$, and
+$\sum_{j \ge 1} j\sigma^{-j} = \sigma/(\sigma-1)^{2}$. For $j > \ell/2$ we have
+$\frac{j}{\ell-j} \le \ell-1$, and $\sum_{j > \ell/2}\sigma^{-j} \le \sigma^{1-\ell/2}/(\sigma-1)$.
+Adding the two parts gives the stated bound. \qed
+
+\section{An explicit packing by periods}
+
+Call a circular string $s$ of length $p$ \emph{antiperiodic} (for $\ell$) if
+$s[j] \ne s[j+\ell-1]$ for all $j \in \Z_p$, indices modulo $p$.
+
+\begin{sprop}\label{prop:split}
+Let $\ell \ge 3$ and let $N_d$ be the number of rotation classes of primitive antiperiodic circular
+strings of length $d$. Then
+\[
+  \Pack(w,k) \;\ge\; \sum_{d \mid \ell-1} M_\sigma(d)\ceil{\frac{d}{w}}
+  \;+\; (\sigma-1)^{2-\ell} \sum_{d \mid 2(\ell-1)} N_d \ceil{\frac{d}{w}} .
+\]
+\end{sprop}
+\begin{proof}
+Let $A$ be the set of contexts $W$ with $W[0] = W[\ell-1]$, that is, with period $\ell-1$, and $B$
+its complement. The contexts in $A$ are exactly the contexts of circular strings of length
+$\ell-1$. As in the proof of Proposition~5, each of them is $u_j$ for exactly one representative
+$u$ of a class of primitive circular strings of length dividing $\ell-1$ and one offset $j$.
+Weight $1$ on these representatives loads every context of $A$ exactly once and no context of
+$B$, and has value $\sum_{d \mid \ell-1} M_\sigma(d)\ceil{d/w}$.
+
+For $B$, let $p = 2(\ell-1)$. All contexts of an antiperiodic circular string lie in $B$. Fix
+$W \in B$ and count the strings $t \in \Sigma^{p}$ with prefix $W$ that are antiperiodic when read
+circularly. The conditions pair position $i$ with position $i+\ell-1$ for $i = 0,\dots,\ell-2$.
+The pair $(0,\ell-1)$ lies inside $W$ and is satisfied because $W \in B$. Every other pair has one
+position inside $W$ and one free position, which may take any of $\sigma-1$ values. So there are
+exactly $(\sigma-1)^{\ell-2}$ such strings, for every $W \in B$. Weight $(\sigma-1)^{2-\ell}$ on
+one representative of every class of primitive antiperiodic circular strings of length dividing
+$p$ therefore loads every context of $B$ exactly once and no context of $A$.
+\end{proof}
+
+For $\sigma = 2$ the antiperiodic strings are the cycles of the complemented cycling register.
+For $\sigma = 2$ and $k = 2$ the bound of Proposition~\ref{prop:split} evaluates to $15$, $24$ and
+$39$ for $w = 3,4,5$, against $\sigma^{\ell}\gps = 14$, $23$, $38$, and these are the true minima
+(Table~1 of the main text). For example, for $w = 4$: $A$ consists of two loops (value $1$ each)
+and six cycles of length $5$ (value $2$ each), and $B$ of three cycles of length $10$ (value $3$
+each) and one of length $2$ (value $1$), in total $2 + 12 + 9 + 1 = 24$.
+
+The construction does not extend. We evaluated the bound for all $\sigma \le 4$, $w \le 12$ and
+$2 \le k < 40$: the three parameter sets above are the only ones where it exceeds
+$\sigma^{\ell}\gps$ (for $w = 6$ it gives $66$, the true minimum being $67$). Replacing $2(\ell-1)$
+by other multiples of $\ell-1$, for which the same counting argument works, does not help either.
+This is consistent with Theorem~6: on contexts without a short period no packing can do better
+than $\cstar$ per context.
+
+\section{Computational details}
+
+\subsection{Instances}
+
+The cycle packing bound was computed for the following $21$ parameter sets with
+$k \not\equiv 1 \pmod w$.
+\begin{itemize}
+\item $\sigma = 2$: $(w,k) \in \{(3,2),(4,2),(4,3),(5,2),(5,3),(5,4),(6,2),(6,3),(3,3),(3,5),(4,4)\}$.
+\item $\sigma = 3$: $(w,k) \in \{(2,2),(3,2),(3,3),(4,2),(2,4)\}$.
+\item $\sigma = 4$: $(w,k) \in \{(2,2),(3,2),(2,4),(3,3),(4,2)\}$.
+\end{itemize}
+For $18$ of them the certified bound exceeds $\ceil{\sigma^{\ell}\gps}$ (Table~\ref{tab:full}).
+For $(4,4,2)$ the bound with cycles of length at most $8$ equals $\gps$, and with cycles generated
+on demand up to length $16$ it is $1409.81$ against $1370$ (Table~\ref{tab:dna}; floating point).
+For $(2,3,3)$ and $(2,4,4)$ the bound equals $\sigma^{\ell}\gps$ ($28$ and $86$) even with cycles of
+length up to $24$.
+
+\begin{table}[t]
+\centering
+\caption{Certified cycle packing values. $\sigma^{\ell}\gps$: bound of Kille et al., exact value.
+Packing: exact value of the certified packing, with cycles of length at most $L$.
+$\sum\pi$: the limit of Theorem~6. Seconds: time to build and solve the linear program and to
+certify the result.}
+\label{tab:full}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$\sigma$ & $w$ & $k$ & $\sigma^{\ell}$ & $\sigma^{\ell}\gps$ & Packing & $\sum\pi$ & $L$ & Seconds \\
+\midrule
+2 & 3 & 2 & 32 & 14.00 & 15.00 & 15.86 & 14 & $<1$ \\
+2 & 4 & 2 & 64 & 23.00 & 24.00 & 25.00 & 14 & $<1$ \\
+2 & 4 & 3 & 128 & 43.00 & 44.33 & 46.33 & 14 & $<1$ \\
+2 & 5 & 2 & 128 & 38.00 & 39.00 & 41.29 & 14 & $<1$ \\
+2 & 5 & 3 & 256 & 70.00 & 72.38 & 76.61 & 14 & $<1$ \\
+2 & 5 & 4 & 512 & 140.00 & 141.26 & 146.64 & 14 & $<1$ \\
+2 & 6 & 2 & 256 & 66.00 & 67.00 & 70.93 & 14 & $<1$ \\
+2 & 6 & 3 & 512 & 118.25 & 123.52 & 131.38 & 14 & $<1$ \\
+2 & 3 & 5 & 256 & 102.75 & 104.00 & 108.43 & 14 & $<1$ \\
+\midrule
+3 & 2 & 2 & 81 & 49.00 & 50.00 & 51.40 & 9 & $<1$ \\
+3 & 3 & 2 & 243 & 104.33 & 107.17 & 111.43 & 9 & $<1$ \\
+3 & 3 & 3 & 729 & 313.00 & 314.14 & 319.71 & 9 & $<1$ \\
+3 & 4 & 2 & 729 & 246.00 & 254.75 & 262.00 & 9 & $<1$ \\
+3 & 2 & 4 & 729 & 417.00 & 418.30 & 426.83 & 9 & $<1$ \\
+\midrule
+4 & 2 & 2 & 256 & 154.00 & 156.00 & 159.20 & 8 & $<1$ \\
+4 & 3 & 2 & 1024 & 439.00 & 444.57 & 459.14 & 8 & 3 \\
+4 & 2 & 4 & 4096 & 2341.00 & 2342.17 & 2376.80 & 8 & 23 \\
+4 & 3 & 3 & 4096 & 1756.00 & 1757.57 & 1775.71 & 8 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Solving and certifying the linear program}
+
+For Table~\ref{tab:full} we enumerate all primitive circular strings of length at most $L$ up to
+rotation, build the constraint matrix of loads, and solve the packing program in floating point
+with HiGHS (SciPy~1.13.1, Python~3.9.6). The solution is not trusted. Its weights are rounded to
+rational numbers with denominators at most $5040$; the load of every context is recomputed
+exactly; all weights are divided by the largest load if it exceeds one; and the value of the
+resulting packing is computed exactly. The value reported is that of a packing that is feasible by
+construction, so it is a valid lower bound whatever the solver did. A longer $L$ can only increase
+it. For the certificates passed to Lean (Section~\ref{sec:lean}) we instead re-solve the program
+in exact rational arithmetic on the support of the floating-point solution, which gives weights
+with small denominators.
+
+\subsection{Larger instances}
+
+For Table~\ref{tab:dna} the dual program is solved by cutting planes. Given prices $x$, a most
+violated cycle inequality among closed walks of length at most $L$ through a given start vertex is
+found by dynamic programming over walk length, and the violated inequalities are added. Prices
+are taken constant on orbits of contexts under permutations of the alphabet and reversal of
+strings; this loses nothing because the set of cycle inequalities is invariant under both. Since
+the program at every stage is a relaxation, its value is a valid lower bound on $\Pack(w,k)$
+restricted to the cycles found, up to floating-point error. These values are not certified.
+
+\begin{table}[t]
+\centering
+\caption{Cycle packing bound for $\sigma = 4$ with cycles generated on demand, of length at most
+$L$. Floating point, not certified.}
+\label{tab:dna}
+\begin{tabular}{rrrrrrr}
+\toprule
+$w$ & $k$ & $\sigma^{\ell}$ & $\sigma^{\ell}\gps$ & Packing & Gain & $L$ \\
+\midrule
+2 & 2 & 256 & 154.0 & 156.00 & $+1.30\%$ & 8 \\
+3 & 2 & 1024 & 439.0 & 446.63 & $+1.74\%$ & 10 \\
+4 & 2 & 4096 & 1370.0 & 1409.81 & $+2.91\%$ & 16 \\
+5 & 2 & 16384 & 4684.0 & 4728.50 & $+0.95\%$ & 14 \\
+3 & 3 & 4096 & 1756.0 & 1757.71 & $+0.10\%$ & 12 \\
+4 & 3 & 16384 & 5461.5 & 5470.00 & $+0.16\%$ & 14 \\
+2 & 4 & 4096 & 2341.0 & 2343.96 & $+0.13\%$ & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The value for $(w,k) = (5,2)$ is unchanged with $L = 21$. Each row takes at most $107$ seconds.
+
+\subsection{Minimum universal hitting sets and optimal schemes}
+
+The minimum size $\tau_\sigma(w,\ell)$ of a $(w,\ell)$-UHS (Table~1 of the main text) is computed as
+an integer program with one binary variable per context and one constraint per set of contexts
+visited by a walk on $w$ vertices, solved with HiGHS. It is solved to proven optimality in at most $16$ seconds for
+$(2,3,2)$, $(2,3,3)$, $(3,2,2)$ and $(4,2,2)$, and in about $40$ minutes for $(3,3,2)$. For $(2,4,4)$ the solver found a UHS of size $86$, which we checked exactly against all walks, and $86$ is also the value of the packing bound, so $\tau_2(4,8) = 86$ although the solver did not prove optimality by itself. The optima over forward schemes are those proved by the integer program of Kille
+et al.\ and read from the solver logs in their repository; we recomputed the values for
+$(2,3,2)$, $(2,3,3)$, $(3,2,2)$ and $(4,2,2)$ with our own integer program over forward schemes.
+
+\subsection{Simulated sampling schemes}
+
+For Fig.~3 and Table~2 of the main text we measured the density of four published schemes on one
+random sequence of two million characters over the DNA alphabet. The schemes were implemented by
+us from their published descriptions, with the parameters used by Kille et al. They are the
+random minimizer, miniception with inner length $s = \max(4, k-w)$, the open-closed minimizer with
+$s = 4$, and the mod-minimizer with $r = 4$ and $t = r + ((k-r) \bmod w)$. For $k \le 4$ all four
+reduce to the random minimizer. All orders are given by pseudo-random hash values. The density is
+the number of distinct sampled positions divided by the number of $k$-mers. As a check, our
+implementation gives $0.2259$ for the mod-minimizer at $(w,k) = (5,31)$ and $0.1199$ at $(12,20)$,
+where Kille et al.\ report $0.226$ and $0.120$. We did not implement the double decycling scheme.
+In all $120$ parameter sets the measured densities are above the lower bound $\gps$.
+
+\subsection{The limit at practical parameters}
+
+The quantity $\varepsilon_\sigma(w,k)$ is evaluated directly from its definition in Corollary~7.
+For $\sigma = 4$ and all $w,k < 60$, its maximum subject to $w+k \ge 12$ is $3.53\%$, attained at
+$(w,k) = (9,3)$, and its maximum subject to $w+k \ge 20$ is $2.38\%$, attained at $(15,5)$. As a
+function of $k$ it is largest for $k \equiv 2 \pmod w$ and decreases by a factor of $\sigma$ with
+each further increase of $k$, until the next such value.
+The column $\sum\pi$ of Table~\ref{tab:full} is computed by enumerating all contexts and their
+periods.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=6cm, xlabel={$w$}, ylabel={$\varepsilon_4(w,k)$ (\%)},
+  xmin=2, xmax=40, ymin=0, legend style={font=\small, at={(0.98,0.97)}, anchor=north east},
+  legend columns=3]
+\addplot[mark=none, thick] table {data/eps_s4_k2.dat}; \addlegendentry{$k=2$}
+\addplot[mark=none, thick, dashed] table {data/eps_s4_k3.dat}; \addlegendentry{$k=3$}
+\addplot[mark=none, thick, dotted] table {data/eps_s4_k5.dat}; \addlegendentry{$k=5$}
+\addplot[mark=none, thick, dashdotted] table {data/eps_s4_k9.dat}; \addlegendentry{$k=9$}
+\addplot[mark=none, gray, thick] table {data/eps_s4_k15.dat}; \addlegendentry{$k=15$}
+\addplot[mark=none, gray, thick, dashed] table {data/eps_s4_k31.dat}; \addlegendentry{$k=31$}
+\end{axis}
+\end{tikzpicture}
+\caption{The largest relative improvement $\varepsilon_4(w,k)$ over $\cstar$ that any
+cycle-counting argument can achieve for the DNA alphabet, as a function of the window size. The
+curves jump where the two terms in the definition of $\cstar$ exchange roles.}
+\label{fig:eps}
+\end{figure}
+
+\subsection{Environment}
+
+All computations ran on one laptop (Apple M3 Pro, 12 cores, 36\,GB of memory, macOS~27.0), each on
+a single core. One script regenerates the bounds in Table~1 of the main text and
+Tables~\ref{tab:full} and~\ref{tab:dna} in about four minutes. The simulation of Fig.~3 takes about
+ten minutes.
+
+\section{Formal verification}\label{sec:lean}
+
+The formalization is in Lean~4 (version 4.36.0) with Mathlib. It uses only Lean's three standard
+axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), as reported by
+\texttt{\#print axioms} for every result below, and contains no \texttt{sorry}. \todo{Repository
+URL and commit.}
+
+\subsection{Definitions}
+
+Windows, contexts and schemes are functions on finite index types over an arbitrary finite
+alphabet type $\alpha$. The parameter $m$ stands for $k-1$, so that $k \ge 1$ holds by
+construction; a window has $w+m = w+k-1$ characters and a context $w+m+1 = \ell$.
+\begin{lstlisting}
+abbrev Window  ($\alpha$ : Type*) (w m : $\mathbb{N}$) := Fin (w + m) $\to$ $\alpha$
+abbrev Context ($\alpha$ : Type*) (w m : $\mathbb{N}$) := Fin (w + m + 1) $\to$ $\alpha$
+abbrev Scheme  ($\alpha$ : Type*) (w m : $\mathbb{N}$) := Window $\alpha$ w m $\to$ Fin w
+def Forward (f : Scheme $\alpha$ w m) : Prop :=
+  $\forall$ c, (f (left c) : $\mathbb{N}$) $\le$ f (right c) + 1
+def Charged (f : Scheme $\alpha$ w m) (c : Context $\alpha$ w m) : Prop :=
+  (f (right c) : $\mathbb{N}$) + 1 $\ne$ f (left c)
+def chargedCount (f : Scheme $\alpha$ w m) : $\mathbb{N}$ := #{c : Context $\alpha$ w m | Charged f c}
+\end{lstlisting}
+Here \texttt{left c} and \texttt{right c} are the two windows of a context. These are
+Definitions~1 and~2 of Kille et al.\ and their set $C_f$; \texttt{chargedCount f} is $|C_f|$.
+The identity $d(f) = |C_f|/\sigma^{\ell}$ for forward schemes is taken from the literature and is
+not formalized: all formal statements are about $|C_f|$.
+
+\subsection{General theorems}
+
+A circular string of length $p$ is given by a function $s\colon \mathbb{N} \to \alpha$ read modulo
+$p$; \texttt{ctxN s p j} is its $j$-th context.
+\begin{itemize}
+\item \texttt{walkN\_charged}: for every local scheme $f$ and circular string of length $p > 0$,
+$p \le w \cdot |\{ j < p : s_j \text{ charged} \}|$. This is Lemma~2 for $U = C_f$.
+\item \texttt{walk\_packing\_bound}: Theorem~4 for a family of circular strings whose contexts are
+pairwise distinct (weights $0$ or $1$).
+\item \texttt{walk\_packing\_bound\_weighted}: Theorem~4 for rational weights, stated with integer
+weights $a_i$ and a common denominator $D$:
+\begin{lstlisting}
+theorem walk_packing_bound_weighted (hw : 0 < w) (f : Scheme $\alpha$ w m)
+    (p : $\iota$ $\to$ $\mathbb{N}$) (s : $\iota$ $\to$ $\mathbb{N}$ $\to$ $\alpha$) (hp : $\forall$ i, 0 < p i) (a : $\iota$ $\to$ $\mathbb{N}$) (D : $\mathbb{N}$)
+    (hload : $\forall$ x : Context $\alpha$ w m,
+       $\sum$ i, a i * #{j $\in$ range (p i) | ctxN (s i) (p i) j = x} $\le$ D) :
+    $\sum$ i, a i * ((p i + w - 1) / w) $\le$ D * chargedCount f
+\end{lstlisting}
+\item \texttt{charged\_lower\_bound\_long}: for every $p \ge \ell$,
+$\ceil{p/w}\,\sigma^{p} \le p \cdot |C_f| \cdot \sigma^{p-\ell}$; that is,
+$|C_f| \ge \frac{1}{p}\ceil{p/w}\,\sigma^{\ell}$, and in particular $|C_f| \ge \cstar\sigma^{\ell}$.
+\end{itemize}
+The theorems are proved for the charged contexts of an arbitrary local scheme, not for arbitrary
+universal hitting sets; the forward property is not needed for the inequalities. Not formalized:
+Proposition~5 in the form with $M_\sigma$ (it needs the count of primitive circular strings),
+Theorem~6 and Corollary~7 (statements about the linear program), and Proposition~\ref{prop:split}.
+
+\subsection{Certificates}
+
+For a concrete $(\sigma,w,k)$, a lower bound $|C_f| \ge N$ for all schemes $f$ is proved by
+applying one of the two packing theorems to an explicit list of circular strings with weights.
+The hypothesis \texttt{hload} is a finite statement about $\sigma^{\ell}$ contexts and is
+discharged by \texttt{decide +kernel}, that is, by evaluation in Lean's kernel; so is the
+arithmetic identity giving the value of the packing. The linear programming solver that found the
+strings and weights is therefore not part of the trusted base. An upper bound is proved by giving
+the table of a scheme and checking, again by kernel evaluation, that it is forward and has
+exactly $N$ charged contexts. Table~\ref{tab:lean} lists the results.
+
+\begin{table}[t]
+\centering
+\caption{Results proved in Lean. Seconds: time for Lean to check the file containing the result,
+including loading Mathlib (about $30$ seconds). $^{a}$\,These three results are in one file,
+checked in $60$ seconds in total.}
+\label{tab:lean}
+\begin{tabular}{rrrlllr}
+\toprule
+$\sigma$ & $w$ & $k$ & Statement & Certificate & Scheme & Seconds \\
+\midrule
+2 & 3 & 2 & $\min_f |C_f| = 15$ & 8 disjoint cycles & yes & 49 \\
+2 & 4 & 2 & $\min_f |C_f| = 24$ & 13 disjoint cycles & yes & 60$^{a}$ \\
+2 & 5 & 2 & $\min_f |C_f| = 39$ & 20 disjoint cycles & yes & $^{a}$ \\
+2 & 4 & 3 & $\min_f |C_f| = 45$ & 55 cycles, weights in units of $1/432$ & yes & $^{a}$ \\
+2 & 6 & 2 & $|C_f| \ge 67$ & 36 disjoint cycles & no & 61 \\
+2 & 3 & 5 & $|C_f| \ge 104$ & 111 cycles, weights in units of $1/577$ & no & 679 \\
+3 & 2 & 2 & $|C_f| \ge 50$ & 28 cycles, weights in units of $1/2$ & no & 38 \\
+4 & 2 & 2 & $|C_f| \ge 156$ & 91 cycles, weights in units of $1/2$ & no & 79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the two largest certificates Lean's default limit on elaboration effort is lifted with
+\texttt{set\_option maxHeartbeats 0}; this affects only how long Lean is allowed to work, not what
+it accepts.
+
+\end{document}

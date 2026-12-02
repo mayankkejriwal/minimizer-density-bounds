@@ -1,0 +1,124 @@
+# Environment
+date 2026-12-01T17:16:05
+machine macOS-27.0-arm64-arm-64bit | Apple M3 Pro
+python 3.9.6 | scipy 1.13.1 | numpy 2.0.2
+
+# 1. Certified cycle packing bound (Table S1)
+s w k | contexts | g' | exact packing value | bound | gain % | max cycle length | seconds
+2 3 2 | 32 | 14 | 15.0000 | 15 | 7.1 | 14 | 0.0
+2 4 2 | 64 | 23 | 24.0000 | 24 | 4.3 | 14 | 0.0
+2 4 3 | 128 | 43 | 44.3333 | 45 | 4.7 | 14 | 0.1
+2 5 2 | 128 | 38 | 39.0000 | 39 | 2.6 | 14 | 0.0
+2 5 3 | 256 | 70 | 72.3818 | 73 | 4.3 | 14 | 0.1
+2 5 4 | 512 | 140 | 141.2558 | 142 | 1.4 | 14 | 0.1
+2 6 2 | 256 | 66 | 67.0000 | 67 | 1.5 | 14 | 0.1
+2 6 3 | 512 | 119 | 123.5171 | 124 | 4.2 | 14 | 0.1
+2 3 5 | 256 | 103 | 104.0000 | 104 | 1.0 | 14 | 0.1
+3 2 2 | 81 | 49 | 50.0000 | 50 | 2.0 | 9 | 0.0
+3 3 2 | 243 | 105 | 107.1667 | 108 | 2.9 | 9 | 0.1
+3 3 3 | 729 | 313 | 314.1429 | 315 | 0.6 | 9 | 0.2
+3 4 2 | 729 | 246 | 254.7516 | 255 | 3.7 | 9 | 0.3
+3 2 4 | 729 | 417 | 418.3043 | 419 | 0.5 | 9 | 0.3
+4 2 2 | 256 | 154 | 156.0000 | 156 | 1.3 | 8 | 0.3
+4 3 2 | 1024 | 439 | 444.5655 | 445 | 1.4 | 8 | 3.0
+4 2 4 | 4096 | 2341 | 2342.1678 | 2343 | 0.1 | 8 | 21.4
+4 3 3 | 4096 | 1756 | 1757.5663 | 1758 | 0.1 | 8 | 19.7
+bounds differing from certificates/packing_certificates.json: 0
+2 3 3 | no gain: packing with cycles <= 24 is 28.000, g' is 28.000
+2 4 4 | no gain: packing with cycles <= 24 is 86.000, g' is 86.000
+
+# 2. Limit of Theorem 6 (sum of prices), by enumeration
+2 3 2 | 15.86 | rounded up 16
+2 4 2 | 25.00 | rounded up 25
+2 4 3 | 46.33 | rounded up 47
+2 5 2 | 41.29 | rounded up 42
+2 5 3 | 76.61 | rounded up 77
+2 5 4 | 146.64 | rounded up 147
+2 6 2 | 70.93 | rounded up 71
+2 6 3 | 131.38 | rounded up 132
+2 3 5 | 108.43 | rounded up 109
+3 2 2 | 51.40 | rounded up 52
+3 3 2 | 111.43 | rounded up 112
+3 3 3 | 319.71 | rounded up 320
+3 4 2 | 262.00 | rounded up 262
+3 2 4 | 426.83 | rounded up 427
+4 2 2 | 159.20 | rounded up 160
+4 3 2 | 459.14 | rounded up 460
+4 2 4 | 2376.80 | rounded up 2377
+4 3 3 | 1775.71 | rounded up 1776
+2 3 3 | 29.57 | rounded up 30
+2 4 4 | 89.00 | rounded up 89
+sigma=4, w,k<60, w+k>=12: max epsilon = 3.53% at (w,k)=(9,3)
+sigma=4, w,k<60, w+k>=20: max epsilon = 2.38% at (w,k)=(15,5)
+
+# 3. DNA alphabet, cycles generated on demand, floating point (Table S2)
+4 2 2 | 256 | g' 154.0 | packing 156.00 | gain +1.30% | cycles <= 8 | converged | 0 s
+4 3 2 | 1024 | g' 439.0 | packing 446.63 | gain +1.74% | cycles <= 10 | converged | 0 s
+4 4 2 | 4096 | g' 1370.0 | packing 1409.81 | gain +2.91% | cycles <= 16 | converged | 1 s
+4 5 2 | 16384 | g' 4684.0 | packing 4728.50 | gain +0.95% | cycles <= 14 | converged | 122 s
+4 3 3 | 4096 | g' 1756.0 | packing 1757.71 | gain +0.10% | cycles <= 12 | converged | 1 s
+4 4 3 | 16384 | g' 5461.5 | packing 5470.00 | gain +0.16% | cycles <= 14 | converged | 13 s
+4 2 4 | 4096 | g' 2341.0 | packing 2343.96 | gain +0.13% | cycles <= 12 | converged | 1 s
+
+# 4. Minimum (w, w+k)-UHS by integer programming (tau in Table 1)
+2 3 2 | best 15 | proved >= 15.00 | optimal | 0 s
+2 3 3 | best 28 | proved >= 28.00 | optimal | 0 s
+2 4 2 | best 24 | proved >= 24.00 | optimal | 0 s
+2 4 3 | best 45 | proved >= 45.00 | optimal | 8 s
+2 5 2 | best 39 | proved >= 39.00 | optimal | 52 s
+2 3 5 | best 104 | proved >= 104.00 | optimal | 70 s
+3 2 2 | best 51 | proved >= 51.00 | optimal | 0 s
+4 2 2 | best 159 | proved >= 159.00 | optimal | 16 s
+2 4 4 | stored UHS certificates/uhs_2_4_4.json has size 86; walks not hit: 0
+
+# 5. Data for Fig. 2 and Fig. S1
+60 optima read; e.g. {(2, 4, 9): '1261/4096', (2, 4, 5): '43/128', (2, 11, 1): '687/4096', (2, 3, 1): '9/16'}
+2 3 1 gp 9.00 pack 9.00 (converged, 0s) limit 9.00 opt 9
+2 3 2 gp 14.00 pack 15.00 (converged, 0s) limit 15.86 opt 15
+2 3 3 gp 28.00 pack 28.00 (converged, 0s) limit 29.57 opt 29
+2 3 4 gp 56.00 pack 56.00 (converged, 0s) limit 57.00 opt 56
+2 3 5 gp 102.75 pack 104.00 (converged, 0s) limit 108.43 opt 104
+2 3 6 gp 205.50 pack 206.00 (converged, 0s) limit 210.94 opt 206
+2 3 7 gp 411.00 pack 411.00 (converged, 11s) limit 415.80 opt 411
+2 4 1 gp 14.00 pack 14.00 (converged, 0s) limit 14.20 opt 14
+2 4 2 gp 23.00 pack 24.00 (converged, 0s) limit 25.00 opt 24
+2 4 3 gp 43.00 pack 44.33 (converged, 0s) limit 46.33 opt 45
+2 4 4 gp 86.00 pack 86.00 (converged, 0s) limit 89.00 opt 87
+2 4 5 gp 172.00 pack 172.00 (converged, 2s) limit 174.33 opt 172
+2 4 6 gp 315.25 pack 319.97 (converged, 1s) limit 333.10 opt None
+2 5 1 gp 23.00 pack 23.00 (converged, 0s) limit 23.00 opt 23
+2 5 2 gp 38.00 pack 39.00 (converged, 0s) limit 41.29 opt 39
+2 5 3 gp 70.00 pack 72.48 (converged, 0s) limit 76.61 opt None
+2 5 4 gp 140.00 pack 141.41 (converged, 0s) limit 146.64 opt None
+2 5 5 gp 280.00 pack 280.00 (converged, 2s) limit 286.38 opt None
+2 6 1 gp 38.00 pack 38.00 (converged, 0s) limit 38.71 opt 38
+2 6 2 gp 66.00 pack 67.00 (converged, 0s) limit 70.93 opt 67
+2 6 3 gp 118.25 pack 123.52 (converged, 0s) limit 131.38 opt None
+2 6 4 gp 236.50 pack 239.98 (converged, 1s) limit 250.19 opt None
+3 2 1 gp 19.00 pack 19.00 (converged, 0s) limit 19.00 opt 19
+3 2 2 gp 49.00 pack 50.00 (converged, 0s) limit 51.40 opt 51
+3 2 3 gp 147.00 pack 147.00 (converged, 0s) limit 148.60 opt 147
+3 2 4 gp 417.00 pack 418.30 (converged, 0s) limit 426.83 opt 421
+3 2 5 gp 1251.00 pack 1251.00 (converged, 8s) limit 1260.14 opt 1251
+4 2 1 gp 44.00 pack 44.00 (converged, 0s) limit 44.00 opt 44
+4 2 2 gp 154.00 pack 156.00 (converged, 0s) limit 159.20 opt 159
+4 2 3 gp 616.00 pack 616.00 (converged, 0s) limit 620.00 opt 616
+4 2 4 gp 2341.00 pack 2343.96 (converged, 1s) limit 2376.80 opt None
+done
+
+
+# 6. Simulated schemes on 2000000 random DNA characters (Fig. 3)
+w=5: for 5<=k<=40 gap 0.95%..16.82% | max epsilon 2.29% | min gap/epsilon 7.35
+w=12: for 5<=k<=40 gap 4.25%..25.10% | max epsilon 2.14% | min gap/epsilon 7.57
+w=19: for 5<=k<=40 gap 3.46%..22.56% | max epsilon 1.96% | min gap/epsilon 8.44
+measured densities below the lower bound: 0 | 43 s
+
+# 7. Table 2
+Kraken2 (5,31) | g' 0.22222 | limit 0.22223 | best mod-minimizer 0.2259 | gap 1.6% | max gain 0.0016% | share 0.096%
+SSHash (12,20) | g' 0.10811 | limit 0.10811 | best mod-minimizer 0.1199 | gap 10.9% | max gain 0.0050% | share 0.046%
+minimap2 hifi (19,19) | g' 0.07692 | limit 0.07692 | best open-closed 0.0800 | gap 4.0% | max gain 0.0000% | share 0.000%
+ (10,15) | g' 0.12903 | limit 0.12929 | best mod-minimizer 0.1431 | gap 10.9% | max gain 0.1986% | share 1.819%
+ (24,8) | g' 0.06250 | limit 0.06342 | best open-closed 0.0751 | gap 20.2% | max gain 1.4660% | share 7.272%
+ (9,3) | g' 0.16667 | limit 0.17254 | best random minimizer 0.2002 | gap 20.1% | max gain 3.5254% | share 17.508%
+
+done in 407 s

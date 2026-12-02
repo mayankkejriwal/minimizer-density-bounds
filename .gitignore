@@ -1,0 +1,16 @@
+# Lean build products and downloaded dependencies
+lean/.lake/
+# Optima of Kille et al., fetched on demand and not redistributed (see scripts/reproduce.py)
+results/kille_optima/
+# LaTeX build products
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/wordcount.txt
+# Python and macOS
+__pycache__/
+*.pyc
+.DS_Store
+paper/*.pdf
