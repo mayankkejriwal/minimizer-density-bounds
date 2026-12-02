@@ -38,6 +38,9 @@ data in `figure_data/`. Options:
   not redistributed here. Alternatively pass `--optima-dir` pointing at `fwd/dens` in a clone of
   that repository. The files are Python pickles; the script never unpickles them.
 - `--long` also solves the minimum universal hitting set for (σ, w, k) = (3, 3, 2), about 40 minutes.
+- `--fetch-genomes` downloads human chromosomes Y and 21 (T2T-CHM13v2.0) and the *E. coli* K-12
+  genome from NCBI, about 115 MB, and runs the four schemes on them (Table 3). Without the files in
+  `genomes/` this step is skipped. It adds about two minutes and needs about 6 GB of memory.
 - `--lean` also builds the Lean library (see below).
 
 What the script checks, step by step, is listed at the top of `scripts/reproduce.py`.
@@ -80,6 +83,7 @@ solutions.
 | `diag.py` | Minimum universal hitting sets by integer programming. |
 | `split.py` | The explicit packing of Supplementary B. |
 | `schemes.py` | Re-implementations of four published schemes, for Fig. 3 and Table 2. |
+| `realdata.py` | The same four schemes on genomic sequences (FASTA files in `genomes/`), for Table 3. |
 | `figdata.py` | Data for Fig. 2 and Fig. S1. |
 | `genlean.py` | Generates the Lean certificate files. |
 

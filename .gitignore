@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 .DS_Store
 paper/*.pdf
+# Genomic sequences, downloaded from NCBI on demand (see scripts/realdata.py)
+genomes/

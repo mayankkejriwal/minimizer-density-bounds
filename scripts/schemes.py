@@ -18,13 +18,18 @@ def mer_hash(seq, t, salt):
     with np.errstate(over='ignore'):
         for j in range(t): h = h * B + seq[j:j+n].astype(np.uint64) + np.uint64(1)
         return mix(h ^ np.uint64(salt))
+def wargmin(x, w, chunk=1 << 21):
+    # position of the leftmost minimum in every length-w window of x, computed in chunks to bound memory
+    v = swv(x, w); a = np.empty(len(v), dtype=np.int64)
+    for i in range(0, len(v), chunk): a[i:i+chunk] = v[i:i+chunk].argmin(axis=1)
+    return a
 def density(pos, nk):
     return (1 + int(np.count_nonzero(pos[1:] != pos[:-1]))) / nk
 def random_min(seq, w, k):
-    h = mer_hash(seq, k, 11); a = swv(h, w).argmin(axis=1)
+    h = mer_hash(seq, k, 11); a = wargmin(h, w)
     return density(np.arange(len(a)) + a, len(h))
 def syncmer_class(seq, k, s, mode):
-    hs = mer_hash(seq, s, 23); off = swv(hs, k - s + 1).argmin(axis=1)      # offset of smallest s-mer in each k-mer
+    hs = mer_hash(seq, s, 23); off = wargmin(hs, k - s + 1)      # offset of smallest s-mer in each k-mer
     cls = np.full(len(off), 2, dtype=np.uint64)
     closed = (off == 0) | (off == k - s)
     if 'C' in mode: cls[closed] = 1
@@ -33,12 +38,12 @@ def syncmer_class(seq, k, s, mode):
 def syncmer_min(seq, w, k, s, mode):
     if k <= s: return random_min(seq, w, k)
     h = mer_hash(seq, k, 11); cls = syncmer_class(seq, k, s, mode)
-    key = (cls << np.uint64(62)) | (h >> np.uint64(2)); a = swv(key, w).argmin(axis=1)
+    key = (cls << np.uint64(62)) | (h >> np.uint64(2)); a = wargmin(key, w)
     return density(np.arange(len(a)) + a, len(h))
 def mod_min(seq, w, k, r=4):
     if k <= r: return random_min(seq, w, k)
     t = r + ((k - r) % w); h = mer_hash(seq, t, 37)
-    x = swv(h, w + k - t).argmin(axis=1); a = x % w
+    x = wargmin(h, w + k - t); a = x % w
     return density(np.arange(len(a)) + a, len(seq) - k + 1)
 if __name__ == "__main__":
     N = int(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)

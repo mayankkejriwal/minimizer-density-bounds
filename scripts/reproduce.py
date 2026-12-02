@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate every number, table and figure data file of the paper.
 
-    python3 scripts/reproduce.py [--long] [--lean] [--fetch-optima]
+    python3 scripts/reproduce.py [--long] [--lean] [--fetch-optima] [--fetch-genomes]
 
 Steps (each is timed and logged to results/reproduce_<date>.txt):
   1. Certified cycle packing values                      (Table S1; packing columns of Table 1)
@@ -12,12 +12,18 @@ Steps (each is timed and logged to results/reproduce_<date>.txt):
   6. Simulation of four published schemes                (Fig. 3)
   7. Table 2
   8. Lean: check every file                              (Lean columns of Table 1) [--lean, ~15 min]
+  9. The four schemes on genomic sequences               (Table 3)  [needs genomes/, see below]
 
 Step 5 reads the optimal densities published by Kille et al. in
 https://github.com/treangenlab/sampling-scheme-analysis (directory fwd/dens). They are not
 redistributed here. Either clone that repository and pass its fwd/dens directory with
 --optima-dir, or pass --fetch-optima to download the files needed. The files are Python pickles;
 this script never unpickles them and only reads the integers they contain.
+
+Step 9 reads three FASTA files from genomes/ (NC_060948.1.fa, NC_060945.1.fa, NC_000913.3.fa: human
+chromosomes Y and 21 of T2T-CHM13v2.0 and E. coli K-12 MG1655). They are not redistributed here.
+Pass --fetch-genomes to download them from the NCBI Nucleotide database (about 115 MB), or place
+them there yourself. The step is skipped when the files are absent. It needs about 6 GB of memory.
 """
 import argparse, datetime, io, contextlib, json, math, os, platform, subprocess, sys, time, itertools, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -33,7 +39,7 @@ import ceiling, cg, diag, schemes
 ap = argparse.ArgumentParser()
 ap.add_argument("--long", action="store_true"); ap.add_argument("--lean", action="store_true")
 ap.add_argument("--fetch-optima", action="store_true"); ap.add_argument("--optima-dir", default=os.path.join(ROOT, "results", "kille_optima"))
-ap.add_argument("--sim-length", type=int, default=2_000_000)
+ap.add_argument("--sim-length", type=int, default=2_000_000); ap.add_argument("--fetch-genomes", action="store_true")
 args = ap.parse_args()
 RES = os.path.join(ROOT, "results"); DATA = os.path.join(ROOT, "figure_data"); os.makedirs(RES, exist_ok=True); os.makedirs(DATA, exist_ok=True)
 log = open(os.path.join(RES, f"reproduce_{datetime.date.today().isoformat()}.txt"), "w")
@@ -147,4 +153,21 @@ if args.lean:
     say("exit", r.returncode, f"| {time.time()-t:.0f} s |", "sorryAx" in out and "PROBLEM: sorryAx found" or "no sorry")
     for l in out.splitlines():
         if "depends on axioms" in l: say("  ", l.split("info: ")[-1])
+# ---- 9. genomic sequences ---------------------------------------------------------------------------------
+say("\n# 9. The four schemes on genomic sequences (Table 3)")
+GEN = os.path.join(ROOT, "genomes"); ACC = ["NC_060948.1", "NC_060945.1", "NC_000913.3"]
+if args.fetch_genomes:
+    os.makedirs(GEN, exist_ok=True)
+    for a in ACC:
+        p = os.path.join(GEN, a + ".fa")
+        if not os.path.exists(p):
+            urllib.request.urlretrieve(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={a}&rettype=fasta&retmode=text", p)
+have = [os.path.join(GEN, a + ".fa") for a in ACC if os.path.exists(os.path.join(GEN, a + ".fa"))]
+if have:
+    t = time.time(); out = os.path.join(RES, "realdata.txt")
+    subprocess.run([sys.executable, os.path.join(HERE, "realdata.py"), out] + have, capture_output=True, text=True, cwd=HERE)
+    for l in open(out).read().splitlines(): say("  ", l)
+    say(f"{time.time()-t:.0f} s")
+else:
+    say("SKIPPED: no files in genomes/. Use --fetch-genomes (see the docstring).")
 say(f"\ndone in {time.time()-T0:.0f} s")

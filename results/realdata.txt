@@ -1,0 +1,18 @@
+# NC_060948.1 Homo sapiens isolate CHM13 chromosome Y, alternate assembly T2T-CHM13v2.0
+# letters 62460029  ACGT 62460029  removed 0  GC 0.3615
+w k random miniception oc modmin
+5 31 0.335568 0.294376 0.334507 0.225114
+12 20 0.153208 0.129611 0.124856 0.120491
+19 19 0.099973 0.089851 0.079376 0.099553
+# NC_060945.1 Homo sapiens isolate CHM13 chromosome 21, alternate assembly T2T-CHM13v2.0
+# letters 45090682  ACGT 45090682  removed 0  GC 0.4165
+w k random miniception oc modmin
+5 31 0.333178 0.292758 0.332993 0.226048
+12 20 0.154156 0.131477 0.123737 0.120698
+19 19 0.100467 0.090086 0.080529 0.100247
+# NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
+# letters 4641652  ACGT 4641652  removed 0  GC 0.5079
+w k random miniception oc modmin
+5 31 0.333386 0.292860 0.333939 0.225917
+12 20 0.153898 0.131230 0.123420 0.119977
+19 19 0.099955 0.089613 0.079965 0.100024
