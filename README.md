@@ -83,7 +83,7 @@ solutions.
 | `diag.py` | Minimum universal hitting sets by integer programming. |
 | `split.py` | The explicit packing of Supplementary B. |
 | `schemes.py` | Re-implementations of four published schemes, for Fig. 3 and Table 2. |
-| `realdata.py` | The same four schemes on genomic sequences (FASTA files in `genomes/`), for Table 3. |
+| `realdata.py` | The same four schemes on genomic sequences (FASTA files in `genomes/`), for Table 3. With `--curves` and `--merge` it produces the sweeps over k of Fig. S2 (`figure_data/real_*.dat`, about 20 minutes per human chromosome and window size). |
 | `figdata.py` | Data for Fig. 2 and Fig. S1. |
 | `genlean.py` | Generates the Lean certificate files. |
 
